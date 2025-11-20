@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block title %}Создание комментария{% endblock %}
+
+{% block  content %}
+
+<h1>Создание коментария</h1>
+
+<form method="POST" action="">
+    {% include 'partial/form.html' with button_name='Создать' %}
+
+</form>
+
+{% endblock %}

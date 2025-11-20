@@ -1,1 +1,2 @@
 from webapp.views.article import ArticleView, ArticleDetailView, ArticleCreateView, ArticleUpdateView, ArticleDeleteView
+from  webapp.views.comment import  CommentCreateView,CommentUpdateView, CommentDeleteView
