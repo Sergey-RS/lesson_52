@@ -1,5 +1,6 @@
 from django.db import models
 from webapp.models import BaseModel
+from  django.urls import reverse
 
 class Article(BaseModel):
     title = models.CharField(max_length=50,
@@ -13,7 +14,9 @@ class Article(BaseModel):
                                   related_name='articles',
                                   blank=True)
 
-
-
     def __str__(self):
         return f'{self.id} - {self.title}'
+
+    def get_absolute_url(self):
+        return reverse('article_detail', kwargs={'pk': self.pk})
+
