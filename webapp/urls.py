@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.urls import path
 from webapp.views import ArticleView, ArticleDetailView, ArticleCreateView, ArticleUpdateView, article_delete_view
 
+app_name = 'webapp'
 urlpatterns =[
     path('', ArticleView.as_view(), name='article_list'),
     path('article/<int:pk>', ArticleDetailView.as_view(), name='article_detail'),

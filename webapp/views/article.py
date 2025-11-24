@@ -73,7 +73,7 @@ class ArticleCreateView(FormView):
 
     def form_valid(self, form):
         self.article = form.save()
-        return redirect('article_detail', pk=self.article.pk)
+        return redirect('webapp:article_detail', pk=self.article.pk)
 
 
 
@@ -87,7 +87,7 @@ class ArticleUpdateView(FormView):
         return super().dispatch(request, *args, **kwargs)
 
     def get_success_url(self):
-        return reverse('article_detail', kwargs={'pk': self.article.pk})
+        return reverse('webapp:article_detail', kwargs={'pk': self.article.pk})
 
     def get_form_kwargs(self):
         kwargs = super().get_form_kwargs()
@@ -106,4 +106,4 @@ def article_delete_view(request, *args, pk, **kwargs):
     if request.method == "GET":
         return render(request, 'article/article_delete.html', {'article': article})
     article.delete()
-    return redirect('article_list')
+    return redirect('webapp:article_list')
