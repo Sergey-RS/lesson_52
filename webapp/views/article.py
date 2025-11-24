@@ -71,6 +71,11 @@ class ArticleCreateView(FormView):
     template_name = 'article/article_create.html'
     form_class = ArticleForm
 
+    def dispatch(self, request, *args, **kwargs):
+        if request.user.is_authenticated:
+            return super().dispatch(request, *args, **kwargs)
+        return redirect('accounts:login')
+
     def form_valid(self, form):
         self.article = form.save()
         return redirect('webapp:article_detail', pk=self.article.pk)
