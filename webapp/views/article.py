@@ -1,11 +1,11 @@
 from urllib.parse import urlencode
 
 from django.shortcuts import render, get_object_or_404, redirect
+from django.urls import reverse_lazy
 
-from django.urls import reverse, reverse_lazy
-from django.views.generic import TemplateView, FormView, ListView, DetailView
+from django.views.generic import ListView, DetailView, CreateView, UpdateView, DeleteView
 
-from webapp.models import Article, article
+from webapp.models import Article
 from webapp.forms import ArticleForm, SimpleSearchForm
 
 from  django.db.models import Q
@@ -67,48 +67,23 @@ class ArticleDetailView(DetailView):
         # return context
 
 
-class ArticleCreateView(FormView):
+class ArticleCreateView(CreateView):
     template_name = 'article/article_create.html'
     form_class = ArticleForm
 
-    def dispatch(self, request, *args, **kwargs):
-        if request.user.is_authenticated:
-            return super().dispatch(request, *args, **kwargs)
-        return redirect('accounts:login')
+    # def get_success_url(self):
+    #     return reverse('article_detail', kwargs={'pk': self.object.pk})
 
-    def form_valid(self, form):
-        self.article = form.save()
-        return redirect('webapp:article_detail', pk=self.article.pk)
-
-
-
-
-class ArticleUpdateView(FormView):
+class ArticleUpdateView(UpdateView):
     template_name = 'article/article_update.html'
     form_class = ArticleForm
-
-    def dispatch(self, request, *args, **kwargs):
-        self.article = get_object_or_404(Article, pk=self.kwargs.get('pk'))
-        return super().dispatch(request, *args, **kwargs)
-
-    def get_success_url(self):
-        return reverse('webapp:article_detail', kwargs={'pk': self.article.pk})
-
-    def get_form_kwargs(self):
-        kwargs = super().get_form_kwargs()
-        kwargs['instance'] = self.article
-        return kwargs
-
-    def form_valid(self, form):
-        form.save()
-        return super().form_valid(form)
+    model = Article
 
 
+    # def get_success_url(self):
+    #     return reverse('article_detail', kwargs={'pk': self.object.pk})
 
-
-def article_delete_view(request, *args, pk, **kwargs):
-    article = get_object_or_404(Article, pk=pk)
-    if request.method == "GET":
-        return render(request, 'article/article_delete.html', {'article': article})
-    article.delete()
-    return redirect('webapp:article_list')
+class ArticleDeleteView(DeleteView):
+    template_name = 'article/article_delete.html'
+    model = Article
+    success_url = reverse_lazy('article_list')
