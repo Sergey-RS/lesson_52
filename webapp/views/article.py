@@ -61,18 +61,17 @@ class ArticleDetailView(DetailView):
         context['comments'] = article.comments.order_by('-created_at')
         return context
 
-    # def get_context_data(self, **kwargs):
-        # context = super().get_context_data(**kwargs)
-        # context['article'] = get_object_or_404(Article, pk=self.kwargs.get('pk'))
-        # return context
-
 
 class ArticleCreateView(LoginRequiredMixin, CreateView):
     template_name = 'article/article_create.html'
     form_class = ArticleForm
 
-    # def get_success_url(self):
-    #     return reverse('article_detail', kwargs={'pk': self.object.pk})
+    def form_valid(self, form):
+        form.instance.author = self.request.user
+        return super().form_valid(form)
+
+
+
 
 class ArticleUpdateView(UpdateView):
     template_name = 'article/article_update.html'
