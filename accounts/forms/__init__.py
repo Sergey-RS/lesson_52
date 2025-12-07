@@ -1,2 +1,2 @@
 from accounts.forms.user_create_form import MyUserCreationForm
-
+from accounts.forms.user_change_form import UserChangeForm, ProfileChangeForm
